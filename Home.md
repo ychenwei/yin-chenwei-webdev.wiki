@@ -6,4 +6,5 @@ Root to the hosted environment on Heroku:
 https://yin-chenwei-webdev.herokuapp.com/  
 Link to final project: (later)  
 Link to assignments: <br>
-Assignment 2: https://yin-chenwei-webdev.herokuapp.com/assignment/assignment2/index.html
+Assignment 2: <br>
+https://yin-chenwei-webdev.herokuapp.com/assignment/assignment2/index.html
