@@ -9,4 +9,6 @@ Link to assignments: <br>
 Assignment 2: <br>
 https://yin-chenwei-webdev.herokuapp.com/assignment/assignment2/index.html<br>
 Assignment 3: <br>
-https://yin-chenwei-webdev.herokuapp.com/assignment/assignment3/index.html
+https://yin-chenwei-webdev.herokuapp.com/assignment/assignment3/index.html<br>
+Assignment 4: <br>
+https://yin-chenwei-webdev.herokuapp.com/assignment/assignment4/index.html<br>
