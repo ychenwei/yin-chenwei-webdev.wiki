@@ -7,3 +7,9 @@ Enter the search criteria in the input box and click search button. Search crite
 
 ### detail page linked from the search page:<br>
 click the name of the recipe will navigate to the detail page of the recipe.<br>
+
+## BMI calculator
+the experiment can be found here:  
+https://webdev-2017summer.herokuapp.com/project/test/index.html#!/
+
+The user can type in their weight and height, then the page will show their BMI and their health condition.
