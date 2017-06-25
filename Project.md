@@ -1,99 +1,149 @@
 # Project-Description
-Project Name: TBD <br>
-Teammate: Chengyang Chen
+### Project Name: <br>
+TBD <br>
+### Teammate: <br>
+Chengyang Chen<br>
+Chenwei Yin<br>
+Yuqing Zhong<br>
 
 ## Problem statement
-&ensp;&ensp;There’s always a moment that we are tired of eating outside and willing to try something new by ourselves at home. The problem here is that most of the time we don’t have the ready-to-go recipe in hand and confused about where to find the ingredient to cook. There might be other moment that we discover a great recipe and want to share it with others, but lack the platform to share it. Another problem is that some ingredients are hard to find, they are owned by local stores but local stores also lack the platform to sell them.
+There’s always a moment that we are tired of eating outside and willing to try something new by ourselves at home. The problem here is that most of the time we don’t have the ready-to-go recipe in hand and confused about where to find the ingredient to cook. There might be other moment that we discover a great recipe and want to share it with others, but lack the platform to share it. Another problem is that some ingredients are hard to find, they are owned by local stores but local stores also lack the platform to sell them.
 
 ## Proposed solution
-&ensp;&ensp;The solution to the above problem is creating a platform where gourmands could find the wanted recipe and know places to buy the ingredients. Recipe owners could share their recipes and instruction videos. Ingredient store sellers could post their stores and ingredients they have.
+The solution to the above problem is creating a platform where gourmands could find the wanted recipe and know places to buy the ingredients. Recipe owners could share their recipes and ingredient. Store sellers could post their stores and products they have.
 
-## Potential domain 
-1. Recipe: Recipes include ingredients, Nutrition facts
-2. Ingredient: ingredients of recipe
-3. Nutrition facts
-4. Local store: local store location sells ingredients
-5. Instruction Video: recipe instruction
+## Domain Object 
+CRUD-able Object: 
+1.	Recipe: a recipe contains ingredients, nutrition fact
+2.	Store: store sells a list of products
+3.	Merchandise: product sold in a store
+4.	Association: includes comments, messages, likes and follows
+
+Read-only Object (data from external API):
+1.	Ingredient: ingredient of recipe, including description, nutrition fact
+2.	Nearby supermarket: a list of nearby supermarkets
+3.	BMI&BMR: get BMI and BMR by providing weight and height
+4.	Nutrition fact: contains the nutrition fact of an item
 
 ## Human users
-1. Admin: full access to the website, do CRUD on content
-2. Gourmand: guest
-3. Recipe owner: create and share recipes
-4. Ingredient seller: list available ingredients in his/her store
-5. Anonymous: view recipe, view ingredient, view store information
+1.	General user: registered general user
+2.	Recipe provider: provide recipes
+3.	Store owner: list a list of products in this website and sell them in store
+4.	Admin: full access to the website, do CRUD on contents
+5.	Anonymous: guest of the website 
 
 ## Goals for each human User
-### Admin:
-1. CRUD webpages
-2. CRUD other users 
-3. CRUD posts
+### General user:
+1.	Login to the website as a general user
+2.	Logout from the website
+3.	Search and get a list of users, recipes, stores or products
+4.	See the detail of a specific user, recipe, store or product
+5.	Compute the BMI and BMR by providing weight and height
+6.	Search nearby supermarkets
 
-### Gourmand:
-1. Find recipes
-2. Find places to buy ingredients
-3. Know nutrition facts
-4. Comment recipes
-5. like recipes
+### Recipe Provider:
+1.	Login to the website as a recipe provider
+2.	Logout from the website
+3.	CRUD a recipe under his/her account
+4.	Search and get a list of users, recipes, stores or products
+5.	See the detail of a specific user, recipe, store or product
+6.	Compute the BMI and BMR by providing weight and height
+7.	Search nearby supermarkets
 
-### Recipe Owner:
-1. Share recipes
-2. Share instruction videos
-3. have all access that a Gourmand user has
-
-### Ingredient Local Seller:
-1. Post contact info
-2. Post ingredients items price
-3. have all access that a Gourmand user has
+### Store owner:
+1.	Login to the website as a store owner
+2.	Logout from the website
+3.	CRUD the store under his/her account
+4.	CRUD the list of products under the store under his/her account
+5.	Search and get a list of users, recipes, stores or products
+6.	See the detail of a specific user, recipe, store or product
+7.	Compute the BMI and BMR by providing weight and height
+8.	Search nearby supermarkets
 
 ### Anonymous:
-1. View recipes 
-2. View ingredients
-3. View store information
+1.	Register as one of general user, recipe provider or store owner
+2.	Search and get a list of users, recipes, stores or products
+3.	Search nearby supermarkets
+
+### Admin:
+1.	Login as admin 
+2.	Logout from the website
+3.	CRUD all types of users, including general user, recipe provider and store seller
+4.	CRUD all the recipes
+5.	CRUD all the stores
+6.	CRUD all the products
+7.	CRUD all types of association, including comments, messages likes and follows
 
 ## Relation with another user
-### Admin->Other:
-1~4. CRUD other type users
+### General user -> others:
+1.	Follow/unfollow recipe provider
+2.	Send message to recipe provider
+3.	Follow/unfollow store owner
+4.	Send message to store owner
 
-### Gourmand->Others:
-1. follow recipe owner
-2. like local ingredient seller
+### Recipe provider -> others:
+1.	Send message to general user
+2.	Be followed by general user
 
-### Recipe Owner->Others:
-1. like/comment local ingredient seller
-2. follow other recipe owners. 
+### Store owner -> others:
+1.	Send message to general user
+2.	Be followed by general user
 
-### Local Ingredient Seller -> Other:
-1. Like/comment recipes 
-2. Like/comment recipe
+### Anonymous -> others:
+No relation to others, because this is not a human user
 
-### Anonymous -> Other
-1. view Local Ingredient seller profile
-2. view Recipe owner profile. 
+### Admin -> other:
+No relation to others, because this is not a human user
 
 ## Relations with the domain objects
-### Admin->Object:
-1. CRUD receipts page
-2. CRUD ingredients page 
+### General user -> object:
+1.	Like/unlike recipe
+2.	Comment on recipe
+3.	Like/unlike store
+4.	Comment on store
+5.	Like/unlike product
+6.	Comment on product
 
-### Gourmand->Object:
-1. like/comment receipts
-2. like/comment ingredients
+### Recipe provider-> object:
+1.	CRUD recipe
+2.	Comment on his/her own recipe
 
-### Recipe Owner->Object:
-1. CRUD receipts
-2. CRUD instruction video. 
+### Store owner -> object:
+1.	CRUD store
+2.	CRUD product
+3.	Comment on his/her own store
+4.	Comment on his/her own product
 
-### Local Ingredient Seller -> Object:
-1. CRUD ingredients.
-2. CRUD store information.
+### Anonymous -> object:
+1.	Search and get a list of users, recipes, stores or products
+2.	Search nearby supermarkets
 
-### Anonymous -> Object
-1. view receipts
-2. view ingredients
+### Admin -> object:
+1.	CRUD all the recipes
+2.	CRUD all the stores
+3.	CRUD all the products
+4.	CRUD all types of association, including comments, messages likes and follows
 
-## Object -> Object
-1. Recipe: includes Ingredient, includes nutrition facts.
-2. Ingredient: contains a list of the recipe have the ingredients, contains nutritious facts.
-3. Nutrition facts: contains a list of recipe that has the nutritious facts. contains a list of ingredients that have the nutritious facts. 
-4. Local store: list available ingredients. list of the relevant recipes. 
-5. Online Video: list of ingredient, a list of nutrition.
+## Domain object -> Domain object
+### Recipe -> object:
+1.	Recipe contains ingredient
+2.	Recipe contains nutrition fact
+3.	Recipe contains comment
+4.	Recipe contains like
+
+### Store -> object:
+1.	Store contains a list of products
+2.	Store contains comment
+3.	Store contains like
+
+### Product -> object:
+1.	Product is sold in a store
+2.	Product listed in ingredient page
+3.	Product contains comment
+4.	Product contains like
+
+### Association -> object:
+1.	Recipe has comments and likes
+2.	Store has comments and likes
+3.	Product has comments and likes
+
