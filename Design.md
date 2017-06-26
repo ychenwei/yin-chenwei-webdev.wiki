@@ -1,4 +1,4 @@
-# Project-Description
+# Project-Design
 **Project Name:<br>** 
 TBD <br>
 **Team member: <br>**
@@ -6,55 +6,78 @@ Chengyang Chen<br>
 Chenwei Yin<br>
 Yuqing Zhong<br>
 
-# Recipe Class Diagram
-![Recipe Class Diagram](https://github.com/ychenwei/yin-chenwei-webdev/blob/master/wiki_attach/Screen%20Shot%202017-05-28%20at%2011.29.27%20PM.png)
+## Object and Object Class Diagram
+![Object&Object Class Diagram](https://github.com/ychenwei/yin-chenwei-webdev/blob/master/wiki_attach/object:object-classDiagram.png)
 
-# Relation Class Diagram
-![Relation Class Diagram](https://github.com/ychenwei/yin-chenwei-webdev/blob/master/wiki_attach/Screen%20Shot%202017-05-28%20at%2011.29.40%20PM.png)
+### Recipe -> object:
+1.	Recipe contains many ingredients
+2.	Recipe contains a nutrition fact of the recipe
 
-## Potential domain 
-1. Recipe: Recipes include ingredients, Nutrition facts
-2. Ingredient: ingredients of recipe
-3. Nutrition facts
-4. Local store: local store location sells ingredients
-5. Instruction Video: recipe instruction
+### Ingredient -> object:
+1.	Ingredient contains a nutrition fact of the ingredient
+2.	An ingredient could be used in many recipes
 
-## Human users
-1. Admin: full access to the website, do CRUD on content
-2. Gourmand: guest
-3. Recipe owner: create and share recipes
-4. Ingredient seller: list available ingredients in his/her store
-5. Anonymous: view recipe, view ingredient, view store information
+### Store -> object:
+1.	Store contains a list of products
 
-## Relation with another user
-### Gourmand->Others:
-1. follow recipe owner
-2. like local ingredient seller
+### Product -> object:
+1.	A product is sold in a store
+2.	a product is listed in a ingredient page which has the same name with the product
 
-### Recipe Owner->Others:
-1. like/comment local ingredient seller
-2. follow other recipe owners. 
+### Nutrition Fact -> object:
+1.	A nutrition fact is get from API when the ingredient is presented
+2.	A nutrition fact is get from API when the recipe is presented
 
-### Local Ingredient Seller -> Other:
-1. Like/comment recipes 
-2. Like/comment recipe
+## User and Object Class Diagram
+![User&Object Class Diagram](https://github.com/ychenwei/yin-chenwei-webdev/blob/master/wiki_attach/user:object-classDiagram.png)
 
-## Relations with the domain objects
-### Gourmand->Object:
-1. like/comment receipts
-2. like/comment ingredients
+### General user -> object:
+1.	Like/unlike recipe
+2.	Comment on recipe
+3.	Like/unlike store
+4.	Comment on store
+5.	Like/unlike product
+6.	Comment on product
 
-### Recipe Owner->Object:
-1. CRUD receipts
-2. CRUD instruction video
+### Recipe provider-> object:
+1.	CRUD recipe
+2.	Comment on his/her own recipe
 
-### Local Ingredient Seller -> Object:
-1. CRUD ingredients.
-2. CRUD store information.
+### Store owner -> object:
+1.	CRUD store
+2.	CRUD product
+3.	Comment on his/her own store
+4.	Comment on his/her own product
 
-## Object -> Object
-1. Recipe: includes Ingredient, includes nutrition facts.
-2. Ingredient: contains a list of the recipe have the ingredients, contains nutritious facts.
-3. Nutrition facts: contains a list of recipe that has the nutritious facts. contains a list of ingredients that have the nutritious facts. 
-4. Local store: list available ingredients. list of the relevant recipes. 
-5. Online Video: list of ingredient, a list of nutrition.
+### Anonymous -> object:
+1.	Search and get a list of users, recipes, stores or products
+2.	Search nearby supermarkets
+
+### Admin -> object:
+1.	CRUD all the recipes
+2.	CRUD all the stores
+3.	CRUD all the products
+4.	CRUD all types of association, including comments, messages likes and follows
+
+## User and User Class Diagram
+![User&User Class Diagram](https://github.com/ychenwei/yin-chenwei-webdev/blob/master/wiki_attach/user:user-classDiagram.png)
+
+### General user -> others:
+1.	Follow/unfollow recipe provider
+2.	Send message to recipe provider
+3.	Follow/unfollow store owner
+4.	Send message to store owner
+
+### Recipe provider -> others:
+1.	Send message to general user
+2.	Be followed by general user
+
+### Store owner -> others:
+1.	Send message to general user
+2.	Be followed by general user
+
+### Anonymous -> others:
+Search and get a list of users matched the search term
+
+### Admin -> other:
+CRUD all types of users, including general user, recipe provider and store seller
