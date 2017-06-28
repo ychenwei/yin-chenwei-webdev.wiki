@@ -1,4 +1,4 @@
-## user to user relations
+## User to User relations
 
 ### Admin
 
@@ -71,3 +71,37 @@
 - Ingredient seller can read store profile
 - Ingredient seller can update store profile
 - Ingredient seller can remove store profile
+
+## User to Domain Object relations
+### General User to Recipe/Store/Product
+> general user could like and comment a recipe/store/product
+- Register as general user and log in
+- Go to home page
+- Use the dropdown on the left side to choose recipe/store/product and enter the key words or name in the search box
+- Click search on the right side of search box
+- When search for a recipe, get a list of recipe from local database and Yummly API matching the key words
+- When search for a store/product, get a list of store/product matching the key words
+- Click a recipe/store/product and redirect to a detail page
+- In this page, a general user could like or comment this recipe/store/product
+### Recipe Provider to Recipe/Store/Product
+> Recipe provider could only comment on his/her own recipe, NO like for recipes/stores/products
+- Register as recipe provider and log in
+- Go to home page
+- Use the dropdown on the left side to choose recipe/store/product and enter the key words or name in the search box
+- Click search on the right side of search box
+- When search for a recipe, get a list of recipe from local database and Yummly API matching the key words
+- When search for a store/product, get a list of store/product matching the key words
+- Click a recipe/store/product and redirect to a detail page
+- If clicked on the recipe he/she created, the recipe provider could comment on this recipe, but not like
+- If clicked on other recipe/store/product, the recipe provider could not comment or like, but could see the comments and total liked amount
+### Store Owner to Recipe/Store/Product
+> Store owner could only comment on his/her own store/product, NO like for recipes/stores/products
+- Register as store owner and log in
+- Go to home page
+- Use the dropdown on the left side to choose recipe/store/product and enter the key words or name in the search box
+- Click search on the right side of search box
+- When search for a recipe, get a list of recipe from local database and Yummly API matching the key words
+- When search for a store/product, get a list of store/product matching the key words
+- Click a recipe/store/product and redirect to a detail page
+- If clicked on the store/product he/she created, the store owner could comment on this store/product, but not like
+- If clicked on other recipe/store/product, the store owner could not comment or like, but could see the comments and total liked amount
